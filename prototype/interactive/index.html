@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkBridge — Gamified Onboarding Interactive Prototype</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="viewport-mobile">
+
+  <!-- Top Global Toolbar (Controls Viewport Mode & Variant Switch) -->
+  <header class="global-toolbar">
+    <div class="brand">
+      <span class="brand-badge">ZETHETA</span>
+      <span class="brand-title">WorkBridge UX Prototype</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <div class="control-group">
+        <label for="variant-select">Variant:</label>
+        <select id="variant-select" class="select-input">
+          <option value="A">Variant A (Guided Action First)</option>
+          <option value="B">Variant B (Assessment First)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>View Mode:</label>
+        <div class="btn-toggle-group">
+          <button id="btn-view-mobile" class="btn-toggle active">📱 Mobile (375px)</button>
+          <button id="btn-view-desktop" class="btn-toggle">💻 Desktop (1440px)</button>
+        </div>
+      </div>
+      
+      <button id="btn-reset-demo" class="btn-reset">🔄 Reset Demo</button>
+    </div>
+  </header>
+
+  <!-- Prototype Outer Canvas Container -->
+  <main class="prototype-container">
+    <div class="device-frame" id="device-frame">
+      
+      <!-- Top Navigation & Progress Bar -->
+      <nav class="app-header">
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar" style="width: 15%;"></div>
+        </div>
+        <div class="app-header-content">
+          <div class="step-indicator" id="step-indicator">Step 1 of 7</div>
+          <div class="xp-counter-badge" id="xp-header-badge">
+            <span class="xp-star">⭐</span>
+            <span id="header-xp-val">0 XP</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Dynamic Step Content Workspace -->
+      <div class="step-workspace" id="step-workspace">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Footer Action Bar -->
+      <footer class="app-footer" id="app-footer">
+        <button id="btn-prev" class="btn-secondary" style="display: none;">Back</button>
+        <button id="btn-next" class="btn-primary">Get Started — It's Free</button>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Celebratory Badge Unlock Modal Overlay -->
+  <div class="modal-overlay" id="badge-modal" style="display: none;">
+    <div class="badge-modal-card">
+      <div class="badge-shine"></div>
+      <div class="badge-icon-wrap" id="badge-icon-wrap">
+        <div class="badge-medal bronze">🏆</div>
+      </div>
+      <h2 class="modal-title" id="badge-modal-title">Badge Unlocked!</h2>
+      <p class="modal-subtitle" id="badge-modal-subtitle">You earned the <strong>First Steps</strong> bronze badge!</p>
+      <div class="modal-xp-reward">+50 XP AWARDED</div>
+      <button class="btn-primary" id="btn-dismiss-badge">Awesome! Continue</button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

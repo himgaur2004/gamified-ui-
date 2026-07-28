@@ -1,0 +1,57 @@
+flowchart TD
+    %% User Journey Flowchart & Persona Branching Diagram
+    
+    subgraph Step1["Step 1: Welcome & Value Prop (Target: 30s)"]
+        TP1["TP-01: Landing & Sign-up CTA<br/><i>Endowed Progress: 15% Pre-filled</i>"] --> TP2["TP-02: Name / Social Sign-in<br/><i>Personalized Greeting Hook</i>"]
+        TP2 --> TP3["TP-03: 5-Second Value Prop<br/><i>Zero Text Paragraphs</i>"]
+    end
+
+    subgraph Step2["Step 2: Micro-Assessment & Persona Routing (Target: 60s)"]
+        TP3 --> TP4["TP-04: Goal Choice Cards<br/><i>Wealth / Career / Curiosity</i>"]
+        TP4 --> TP5["TP-05: Experience Slider<br/><i>Novice → Pro</i>"]
+        TP5 --> TP6["TP-06: Time Commitment Card<br/><i>5m / 10m / 15m daily</i>"]
+        TP6 --> TP7["TP-07: Personalized Track Reveal<br/><i>Custom Track Unlocked</i>"]
+    end
+
+    %% Persona Branching Logic
+    TP7 --> Branching{Persona Routing Engine}
+    
+    Branching -->|Curious Beginner| BranchA["Beginner Track: Stock Simulation (AAPL)"]
+    Branching -->|Aspiring Pro| BranchB["Pro Track: Index ETF & TA Indicators"]
+    Branching -->|Career Switcher| BranchC["Switcher Track: Structured Path"]
+    Branching -->|Passive Learner| BranchD["Passive Track: Bite-sized Micro-lessons"]
+
+    subgraph Step3["Step 3: Guided First Action (Target: 90s)"]
+        BranchA --> TP8["TP-08: Scaffolded Trade Prompt"]
+        BranchB --> TP8
+        BranchC --> TP8
+        BranchD --> TP8
+        TP8 --> TP9["TP-09: BUY Order Single-Tap<br/><i>Instant Fill &lt; 150ms</i>"]
+        TP9 --> TP10["TP-10: Green P&L Triumph (+12.50)<br/><b>PEAK MOMENT (+2.0 SAM)</b>"]
+    end
+
+    subgraph Step4["Step 4: Gamification First Reward (Target: 45s)"]
+        TP10 --> TP11["TP-11: +50 XP & Badge Reveal<br/><i>Coin-flip Animation</i>"]
+        TP11 --> TP12["TP-12: 1-Day Streak Ignition<br/><i>Loss Aversion Timer</i>"]
+    end
+
+    subgraph Step5["Step 5: Skill Tree Map Preview (Target: 45s)"]
+        TP12 --> TP13["TP-13: Interactive Skill Tree<br/><i>Zeigarnik Curiosity Nodes</i>"]
+    end
+
+    subgraph Step6["Step 6: Social Proof & Community (Target: 30s)"]
+        TP13 --> TP14["TP-14: Live Learner Counter<br/><i>'14,280 Online Now'</i>"]
+    end
+
+    subgraph Step7["Step 7: Commitment & Launch (Target: 30s)"]
+        TP14 --> TP15["TP-15: Summary Card Review<br/><i>Consolidated Achievements</i>"]
+        TP15 --> TP16["TP-16: Launch First Lesson CTA<br/><b>TRIUMPHANT END (+2.0 SAM)</b>"]
+    end
+
+    classDef stepBox fill:#1E293B,stroke:#3B82F6,stroke-width:2px,color:#F8FAFC;
+    classDef peakBox fill:#064E3B,stroke:#10B981,stroke-width:3px,color:#F8FAFC;
+    classDef branchBox fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#F8FAFC;
+    
+    class TP1,TP2,TP3,TP4,TP5,TP6,TP7,TP8,TP9,TP11,TP12,TP13,TP14,TP15 stepBox;
+    class TP10,TP16 peakBox;
+    class BranchA,BranchB,BranchC,BranchD branchBox;
